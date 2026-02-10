@@ -1,0 +1,20 @@
+# Distributed Cluster Configuration
+#
+# Deploy this on a coordinator node that aggregates results
+# from multiple txtai shard instances.
+#
+# Each shard runs its own txtai API (with config/basic.yml or similar).
+# This coordinator distributes queries and aggregates results.
+#
+# Start with: CONFIG=config/cluster.yml python scripts/start_server.py
+
+# Cluster configuration
+cluster:
+  shards:
+    - http://shard-1:8000
+    - http://shard-2:8000
+    # Add more shards as needed
+    # - http://shard-3:8000
+
+# No local embeddings needed - the coordinator proxies to shards
+# Optionally define pipelines or workflows that run on the coordinator

@@ -1,0 +1,15 @@
+# Basic txtai API Configuration
+#
+# Deploys a semantic search API with an embeddings index.
+# Start with: CONFIG=config/basic.yml python scripts/start_server.py
+
+# Embeddings index configuration
+embeddings:
+  # Sentence-transformers model for vectorization
+  path: sentence-transformers/all-MiniLM-L6-v2
+
+  # Enable content storage (stores original text alongside vectors)
+  content: true
+
+# Allow index modification via API (add, index, upsert, delete)
+writable: true

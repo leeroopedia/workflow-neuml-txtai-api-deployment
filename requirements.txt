@@ -1,0 +1,23 @@
+# Core
+txtai[api]>=8.0.0
+
+# API server
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+
+# Configuration
+pyyaml>=6.0
+
+# Optional: AWS Lambda deployment
+# mangum>=0.17.0
+
+# Optional: Distributed clustering
+# aiohttp>=3.8.0
+
+# Optional: MCP integration
+# fastapi-mcp>=0.1.0
+# httpx>=0.24.0
+
+# Testing
+requests>=2.31.0
+pytest>=7.0.0

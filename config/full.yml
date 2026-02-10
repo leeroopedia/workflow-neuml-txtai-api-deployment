@@ -1,0 +1,56 @@
+# Full-featured txtai API Configuration
+#
+# Deploys embeddings, pipelines, workflows, and agents.
+# Start with: CONFIG=config/full.yml python scripts/start_server.py
+
+# Embeddings index configuration
+embeddings:
+  path: sentence-transformers/all-MiniLM-L6-v2
+  content: true
+  # Hybrid search (dense + sparse)
+  # hybrid: true
+  # scoring:
+  #   method: bm25
+
+# Allow index modification via API
+writable: true
+
+# Named pipelines - each gets an automatic REST endpoint
+pipeline:
+  summary:
+    path: sshleifer/distilbart-cnn-12-6
+    # minlength: 30
+    # maxlength: 100
+
+  # Translation pipeline
+  # translation:
+  #   path: facebook/m2m100_418M
+
+  # LLM pipeline (uncomment and set your model)
+  # llm:
+  #   path: google/flan-t5-base
+  #   # For API-backed models:
+  #   # path: openai/gpt-4o-mini
+  #   # method: litellm
+
+# Named workflows - chains of pipeline tasks
+# workflow:
+#   summarize:
+#     tasks:
+#       - action: summary
+
+# Named agents (requires LLM pipeline)
+# agent:
+#   researcher:
+#     tools:
+#       - name: search
+#         description: "Search the knowledge base"
+#         target: embeddings
+#     model: google/flan-t5-base
+#     max_steps: 5
+
+# Enable OpenAI-compatible endpoints (/v1/chat/completions, /v1/embeddings)
+# Automatically enabled when LLM or agent is configured
+
+# Enable Model Context Protocol (MCP) service
+# mcp: true
